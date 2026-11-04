@@ -4,7 +4,7 @@ const mensagem = document.getElementById('mensagem');
 
 // Já é admin logado? Vai direto para o painel.
 usuarioAtual().then(usuario => {
-    if (usuario && usuario.role === 'ADMIN') window.location.replace('index.html');
+    if (usuario && usuario.role === 'ADMIN') window.location.replace('pedidos.html');
 });
 
 formLogin.addEventListener('submit', async (evento) => {
@@ -47,7 +47,7 @@ formLogin.addEventListener('submit', async (evento) => {
             return;
         }
 
-        window.location.replace('index.html');
+        window.location.replace('pedidos.html');
     } catch (erro) {
         console.error('Erro no login:', erro);
         mostrarMensagem(mensagem, 'Erro de conexão com o servidor.', 'erro');

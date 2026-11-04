@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos - Painel Pedacinho do Céu</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="verificando">
+    <div class="app">
+        <aside class="menu-lateral" id="menu-lateral"></aside>
+
+        <div class="area">
+            <header class="topo" id="topo"></header>
+
+            <main class="conteudo">
+                <section class="bloco bloco-pedidos">
+                    <nav class="abas" id="abas" aria-label="Filtrar pedidos por situação"></nav>
+
+                    <div class="busca">
+                        <label for="campo-busca" class="visualmente-oculto">Buscar pedidos</label>
+                        <input type="search" id="campo-busca" placeholder="Buscar: #14, nome ou e-mail" maxlength="100" autocomplete="off">
+                    </div>
+
+                    <p id="mensagem-lista" class="mensagem" role="status"></p>
+
+                    <div class="tabela-rolagem">
+                        <table class="tabela-pedidos">
+                            <thead>
+                                <tr>
+                                    <th>Pedido</th>
+                                    <th>Data</th>
+                                    <th>Total</th>
+                                    <th>Cliente</th>
+                                    <th>Pagamento</th>
+                                    <th>Processamento</th>
+                                </tr>
+                            </thead>
+                            <tbody id="linhas-pedidos"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="paginacao" id="paginacao"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/pedidos.js"></script>
+</body>
+</html>

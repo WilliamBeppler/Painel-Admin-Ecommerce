@@ -3,36 +3,8 @@ const listaProdutos = document.getElementById('lista-produtos');
 const resumoProdutos = document.getElementById('resumo-produtos');
 const mensagemLista = document.getElementById('mensagem-lista');
 
-// --- PORTEIRO DO PAINEL (só UX: a proteção real é o hasRole("ADMIN") no servidor) ---
-async function iniciarPainel() {
-    const usuario = await usuarioAtual();
-
-    if (!usuario || usuario.role !== 'ADMIN') {
-        window.location.replace('login.html');
-        return;
-    }
-
-    document.getElementById('nome-admin').textContent = usuario.nome;
-    document.body.classList.remove('verificando');
-
-    await carregarProdutos();
-}
-
-/**
- * Trata as respostas que não deram certo. Devolve a mensagem a exibir.
- * 401 = sessão acabou: volta para o login.
- */
-async function lerFalha(resposta) {
-    if (resposta.status === 401) {
-        window.location.replace('login.html');
-        return 'Sessão encerrada. Faça login novamente.';
-    }
-    const texto = await resposta.text();
-    if (resposta.status === 403) {
-        return texto || 'Sem permissão para esta ação.';
-    }
-    return texto || `Erro inesperado (${resposta.status}).`;
-}
+// O porteiro (/me + ADMIN), o menu e o topo ficam em js/layout.js;
+// o lerFalha() e os utilitários, em js/api.js.
 
 // --- LISTAGEM ---
 async function carregarProdutos() {
@@ -285,6 +257,6 @@ formCadastro.addEventListener('submit', async (evento) => {
     }
 });
 
-document.getElementById('btn-sair').addEventListener('click', sair);
-
-iniciarPainel();
+montarLayout('produtos', 'Produtos').then(usuario => {
+    if (usuario) carregarProdutos();
+});
