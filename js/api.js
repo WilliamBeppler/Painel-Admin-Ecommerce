@@ -1,12 +1,13 @@
 // --- CONFIGURAÇÃO ---
-const API = 'http://localhost:8080/api';
+
+const EM_DESENVOLVIMENTO = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+const API = EM_DESENVOLVIMENTO ? 'http://localhost:8080/api' : '/api';
 
 const LOJA_PAGINAS = 'http://localhost:5500/pages/';
 
-/**
- * Toda chamada à API passa por aqui: sempre com credentials 'include',
- * para o navegador anexar o cookie HttpOnly da sessão.
- */
+/*** Toda chamada à API passa por aqui: sempre com credentials 'include',
+ * para o navegador anexar o cookie HttpOnly da sessão.*/
+
 function chamarApi(caminho, opcoes = {}) {
     const cabecalhos = opcoes.body ? { 'Content-Type': 'application/json' } : {};
     return fetch(API + caminho, { ...opcoes, credentials: 'include', headers: cabecalhos });
@@ -32,11 +33,10 @@ async function sair() {
     window.location.replace('login.html');
 }
 
-/**
- * Endereço completo de uma imagem para exibir no painel, ou '' se não for confiável.
- * Aceita só https:// ou arquivos servidos pela própria loja (o servidor valida de novo).
- */
-function urlDaImagem(caminho) {
+/*** Endereço completo de uma imagem para exibir no painel, ou '' se não for confiável.
+ * Aceita só https:// ou arquivos servidos pela própria loja (o servidor valida de novo).*/
+
+ function urlDaImagem(caminho) {
     if (!caminho) return '';
     try {
         const url = new URL(caminho.trim(), LOJA_PAGINAS);
@@ -53,11 +53,10 @@ function formatarPreco(valor) {
     return formatoReal.format(Number(valor));
 }
 
-/**
- * Trata as respostas que não deram certo. Devolve a mensagem a exibir.
- * 401 = sessão acabou: volta para o login. 403/400/404: mostra o texto do servidor.
- */
-async function lerFalha(resposta) {
+/*** Trata as respostas que não deram certo. Devolve a mensagem a exibir.
+ * 401 = sessão acabou: volta para o login. 403/400/404: mostra o texto do servidor.*/
+
+ async function lerFalha(resposta) {
     if (resposta.status === 401) {
         window.location.replace('login.html');
         return 'Sessão encerrada. Faça login novamente.';
@@ -87,9 +86,7 @@ const STATUS = {
     PROCESSADO:     { texto: 'Processado',     classe: 'etiqueta-info' }
 };
 
-// PIX e CARTAO_CREDITO: pedidos antigos, de antes do Mercado Pago.
-// MERCADO_PAGO: o cliente escolhe na página do Mercado Pago (o webhook da Aula 6 detalha qual foi).
-// Depois do pagamento, o webhook troca MERCADO_PAGO pela forma usada de verdade.
+
 const METODOS_PAGAMENTO = {
     PIX: 'PIX',
     CARTAO_CREDITO: 'Cartão de crédito',
